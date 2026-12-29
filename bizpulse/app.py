@@ -7,8 +7,13 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+import sys
+from pathlib import Path
 
-from bizpulse.analytics import compute_financial_kpis, load_daily_ledger, resolve_window, run_eda
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from bizpulse.analytics import compute_financial_kpis, load_daily_ledger, resolve_window, run_eda 
 from bizpulse.auth import (
     create_business_and_owner,
     init_auth_state,
